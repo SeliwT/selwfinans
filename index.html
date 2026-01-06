@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Finans</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#0d6efd">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-light">
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top shadow">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">💹 SelwFinans</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" id="nav-home" href="index.html">Ana Sayfa</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-products" href="products.html">Canlı Kurlar</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-about" href="about.html">Hakkımızda</a></li>
+                    <li class="nav-item"><a class="nav-link" id="nav-contact" href="contact.html">İletişim</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav> 
+
+    <div class="container mt-3">
+        <div id="api-alert" class="alert alert-warning" style="display:none;"></div>
+    </div>
+
+    <header class="bg-primary text-white text-center py-5 mb-4 shadow-sm">
+        <div class="container">
+            <h1 class="display-4 fw-bold">Yatırımlarınızı Yönetin</h1>
+            <p class="lead">Çapraz kur hesaplama ve anlık piyasa analizleri.</p>
+            <a href="products.html" class="btn btn-light btn-lg mt-2">Tüm Kurları Gör</a>
+        </div>
+    </header>
+
+    <div class="container mb-5">
+        <div class="card shadow-lg border-0 bg-dark text-white p-4">
+            <h3 class="mb-4 text-center">💱 Çapraz Kur Hesaplayıcı</h3>
+            
+            <div class="row g-2 align-items-center justify-content-center">
+                <div class="col-md-3">
+                    <label class="form-label small text-muted">Miktar</label>
+                    <input type="number" id="calc-amount" class="form-control form-control-lg" value="1" min="1">
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label small text-muted">Bu Para Biriminden</label>
+                    <select id="calc-from" class="form-select form-select-lg">
+                        <option value="USD">USD - Dolar</option>
+                        </select>
+                </div>
+
+                <div class="col-md-1 text-center py-2">
+                    <span class="display-6">→</span>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label small text-muted">Bu Para Birimine</label>
+                    <select id="calc-to" class="form-select form-select-lg">
+                        <option value="TRY">TRY - Türk Lirası</option>
+                        </select>
+                </div>
+            </div>
+
+            <div class="row mt-4 justify-content-center">
+                <div class="col-md-8">
+                    <div class="p-3 bg-primary rounded shadow text-center">
+                        <small class="d-block text-white-50">Hesaplanan Değer</small>
+                        <h2 class="mb-0 fw-bold" id="calc-result">Yükleniyor...</h2>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+    <div class="container mb-5">
+        <h3 class="mb-4 border-bottom pb-2">Popüler Kurlar (Baz: USD)</h3>
+        
+        <div id="loader" class="text-center my-5">
+            <div class="spinner-border text-primary" role="status"></div>
+            <p>Veriler yükleniyor...</p>
+        </div>
+
+        <div class="row" id="featured-rates">
+            </div>
+    </div>
+
+    <script src="js/app.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', loadHome);</script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

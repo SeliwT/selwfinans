@@ -1,0 +1,31 @@
+/* Ana Renk Değişimi */
+:root {
+    --ana-renk: #1a237e; /* Koyu Lacivert */
+    --vurgu-renk: #ffd700; /* Altın Sarısı */
+}
+
+.bg-primary {
+    background-color: var(--ana-renk) !important;
+}
+
+.btn-primary {
+    background-color: var(--ana-renk) !important;
+    border-color: var(--ana-renk) !important;
+}
+
+.card-title {
+    color: var(--ana-renk);
+    font-weight: bold;
+}
+
+/* Kartlara gölge ve yumuşak geçiş ekleyelim */
+.card {
+    transition: transform 0.3s ease;
+    border: none !important;
+    border-radius: 15px !important;
+}
+
+.card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15) !important;
+}
